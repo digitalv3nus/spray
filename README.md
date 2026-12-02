@@ -1,3 +1,3 @@
 # Spray™
 
-## Um texto bem legal aqui
+Um texto bem legal aqui
