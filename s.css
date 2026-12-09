@@ -475,7 +475,6 @@ h6 {
 
 p {
     margin-block-start: 0;
-    padding-top: var(--s-space1);
 }
 ul{
     list-style: decimal-leading-zero;
