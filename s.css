@@ -11,13 +11,57 @@
 
 スプレイ デザインシステム // CSS MODULE
 =======================================================
-[VERSION]   : v0.1
-[DEPLOYED]  : 2026-12-12
+[VERSION]   : v0.2
+[DEPLOYED]  : 2026-12-14
 [SYSTEM]    : CSS 3
 =======================================================
 01000100 01001111 01010111 01010000 01011001 01000111
 */
 
+/* =======================================================
+[NORMALIZE]  :  ノーマライズ
+======================================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, sub, sup, tt, var,
+b, u, i, center, dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+}
+
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+    display: block;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+::selection {
+    background: var(--color3);
+    color: var(--dark1);
+}
+
+/* =======================================================
+[00. TOKENS]  :  トークンズ
+======================================================= */
 :root {
     --color1: #00b9f1;
     --color2: #ec008b;
@@ -52,84 +96,166 @@
     --font-minimal: 0.85em;
 }
 
+body {
+    font-size: var(--font-body);
+    overflow-x: hidden;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    line-height: 1.4;
+    text-rendering: optimizeLegibility;
+    transition: all .5s ease-out;
+}
+
+a {
+    color: var(--color1);
+    transition: color 0.3s ease-in-out;
+}
+
+a:hover {
+    color: var(--color2);
+}
+
+small {
+    display: block;
+}
+
+img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+}
+
+p {
+    margin-bottom: var(--space1);
+}
+
+ul {
+    list-style: decimal-leading-zero;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--light3);
+    margin-top: var(--space6);
+    margin-bottom: var(--space6);
+}
+
 /* =======================================================
 [01. COLORS]  :  カラーズ
 ======================================================= */
-.s-color1 { color: var(--color1); }
-.s-color2 { color: var(--color2); }
-.s-color3 { color: var(--color3); }
-.s-color1x { background-color: var(--color1); }
-.s-color2x { background-color: var(--color2); }
-.s-color3x { background-color: var(--color3); }
+.s-color1 { color: var(--color1) !important; }
+.s-color2 { color: var(--color2) !important; }
+.s-color3 { color: var(--color3) !important; }
+.s-color1x { background-color: var(--color1) !important; }
+.s-color2x { background-color: var(--color2) !important; }
+.s-color3x { background-color: var(--color3) !important; }
 
-.s-dark1 { color: var(--dark1); }
-.s-dark2 { color: var(--dark2); }
-.s-dark3 { color: var(--dark3); }
-.s-dark1x { background-color: var(--dark1); }
-.s-dark2x { background-color: var(--dark2); }
-.s-dark3x { background-color: var(--dark3); }
+.s-dark1 { color: var(--dark1) !important; }
+.s-dark2 { color: var(--dark2) !important; }
+.s-dark3 { color: var(--dark3) !important; }
+.s-dark1x { background-color: var(--dark1) !important; }
+.s-dark2x { background-color: var(--dark2) !important; }
+.s-dark3x { background-color: var(--dark3) !important; }
 
-.s-light1 { color: var(--light1); }
-.s-light2 { color: var(--light2); }
-.s-light3 { color: var(--light3); }
-.s-light1x { background-color: var(--light1); }
-.s-light2x { background-color: var(--light2); }
-.s-light3x { background-color: var(--light3); }
+.s-light1 { color: var(--light1) !important; }
+.s-light2 { color: var(--light2) !important; }
+.s-light3 { color: var(--light3) !important; }
+.s-light1x { background-color: var(--light1) !important; }
+.s-light2x { background-color: var(--light2) !important; }
+.s-light3x { background-color: var(--light3) !important; }
 
 /* =======================================================
 [02. BUTTONS]  :  ボタンズ
 ======================================================= */
 .s-button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     cursor: pointer;
-    border: 0;
+    border: 2px solid transparent;
     background-color: var(--color1);
-    color: var(--color3);
+    color: var(--light1);
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
     font-size: 15px;
     font-weight: 500;
-    letter-spacing: 2;
+    letter-spacing: 2px;
     line-height: var(--space2);
-    padding-top: var(--space2);
-    padding-bottom: var(--space2);
-    padding-left: var(--space2);
-    padding-right: var(--space2);
-    transition: all 0.5s ease-out;
+    padding: var(--space2) var(--space6);
+    border-radius: var(--radius);
+    transition: background-color 0.35s ease-out, color 0.35s ease-out, border-color 0.35s ease-out, transform 0.2s ease-out;
 }
+
 .s-button:hover {
     background-color: var(--color3);
     color: var(--color1);
 }
 
-.s-button-super {
-    display: inline-block;
-    cursor: pointer;
-    border: 0;
-    background-color: var(--color1);
-    color: var(--color3);
-    text-align: center;
-    text-decoration: none;
-    font-size: 2em;
-    font-weight: 400;
-    line-height: 1;
-    padding-top: var(--space4);
-    padding-bottom: var(--space4);
-    padding-left: var(--space10);
-    padding-right: var(--space10);
-    transition: all 0.5s ease-out;
-}
-.s-button-super:hover {
-    background-color: var(--color3);
-    color: var(--s-color1);
+.s-button:active {
+    transform: scale(0.98);
 }
 
-.s-button-oval {
-    border-top-right-radius: 999px;
-    border-bottom-right-radius: 999px;
-    border-top-left-radius: 999px;
-    border-bottom-left-radius: 999px;
+.s-button:focus-visible {
+    outline: 2px solid var(--color3);
+    outline-offset: 3px;
+}
+
+.s-button-mini {
+    font-size: 12px;
+    padding: var(--space1) var(--space3);
+}
+
+.s-button-super {
+    text-transform: none;
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+    padding: var(--space4) var(--space10);
+}
+
+.s-button-outline {
+    background-color: transparent;
+    border-color: var(--color1);
+    color: var(--color1);
+}
+
+.s-button-outline:hover {
+    background-color: var(--color1);
+    border-color: var(--color1);
+    color: var(--light1);
+}
+
+.s-button:disabled,
+.s-button[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+}
+
+.s-button .s-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: transform 0.25s ease-out;
+}
+
+.s-button .s-icon svg {
+    display: block;
+    width: 2em;
+    height: 2em;
+}
+
+.s-button:hover .s-icon {
+    transform: scale(1.5);
 }
 
 /* =======================================================
@@ -138,14 +264,14 @@
 .s-title {
     font-weight: 800;
     line-height: 0.9;
-    letter-spacing: 1;
+    letter-spacing: 1px;
     text-transform: uppercase;
     padding-bottom: var(--space2);
 }
 
 .s-title-outline {
     color: transparent;
-    -webkit-text-stroke: 1.5px var(--s-s1);
+    -webkit-text-stroke: 1.5px var(--color1);
     letter-spacing: 4px !important;
 }
 
@@ -211,6 +337,7 @@
 ======================================================= */
 .s-grid {
     display: flex;
+    flex-wrap: wrap;
 }
 
 .s-grid-pad {
@@ -231,12 +358,3 @@
         padding: var(--space4);
     }
 }
-
-/* =======================================================
-[NORMALIZE]  :  ノーマライズ
-======================================================= */
-hr{
-    margin-top: var(--space6);
-    margin-bottom: var(--space6);
-}
-::selection{background:cyan}::-moz-selection{background:cyan}*,*::before,*::after{box-sizing:border-box}html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,menu,nav,output,ruby,section,summary,time,mark,audio,video{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline}article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}html{scroll-behavior:smooth}body{font-size:var(--s-font-body);overflow-x:hidden!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;transition:all .5s ease-out;margin:0;min-height:100vh;line-height:1;text-rendering:optimizeLegibility}a{color:var(--s-p1);transition:all .5s ease-in-out}a:hover{color:var(--s-p2)}small{display:block}img,picture,video,canvas,svg{display:block}h1,h2,h3,h4,h5,h6{overflow-wrap:break-word;margin-block-start:0;margin-block-end:0}p{margin-block-start:0;margin-bottom:8px}ul{list-style:decimal-leading-zero}
